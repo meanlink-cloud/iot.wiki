@@ -15,15 +15,10 @@ POST Request JSON Format
 
 {
 "spid":"XXX",
-
 "pwd":"XXX",
-
 "timestamp":"1658199144",
-
 "starttime":"20260622",
-
 "endtime":"20260625"
-
 }
 ```
 
@@ -38,7 +33,6 @@ POST Request JSON Format
 |timestamp|String|Yes|Timestamp|
 
 Special Note 1: Encryption rules for encrypted transmission:
-
 pwd = MD5(spid + fixed string (00000000) + pwd(plaintext) + timestamp), please pass the current sending time as the timestamp, otherwise it may expire and fail verification.
 
 > #### 1.1.4 Returned Fields:
@@ -53,7 +47,7 @@ pwd = MD5(spid + fixed string (00000000) + pwd(plaintext) + timestamp), please p
 results
 
 |Name|Type|Required|Description|
-|---|---|---|---|---|
+|---|---|---|---|
 |iccid|String|Yes|iccid Number|
 |ratePlan|String|Yes|Tariff Package|
 |status|String|Yes|Card Status|
@@ -65,30 +59,18 @@ results
 "results": [
 {
 "iccid": "89620100001971548892",
-
 "status": "TEST_READY",
-
 "ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225"
-
 },
-
 {
 "iccid": "89620100001971548891",
-
 "status": "TEST_READY",
-
 "ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225"
-
 }
-
 ],
-
 "spid": "XXX",
-
 "desc": "Query successful",
-
 "status": "0"
-
 }
 ```
 
@@ -106,13 +88,9 @@ POST Request JSON Format
 
 {
 "spid":"XXX",
-
 "pwd":"XXX",
-
 "timestamp":"1658199144" ,
-
 "iccids":"iccid1,iccid2,iccid3"
-
 }
 ```
 
@@ -160,13 +138,10 @@ results
 > #### 1.2.5 Example Return:
 
 ```
-
 {
 "results": [
-
 {
 "iccid": "89620100001971548850",
-
 "imsi": "510013190926983", 
 "msisdn": "6281431674575", 
 "imei": "", 
@@ -183,7 +158,6 @@ results
 "deviceID": "POC ANS_210426", 
 "modemID": null, 
 "globalSimType": "NONE",
-
 "simProfileId": "NSFISAT-1",
 "extprams": {}
 }
@@ -191,7 +165,6 @@ results
 "spid": "XXX",
 "desc": "Query successful",
 "status": "0"
-
 }
 ```
 
@@ -209,5 +182,4 @@ results
 |-98|Query quantity exceeds threshold|
 |-99|Query time range|
 |-100|Unknown error|
-
 ```
