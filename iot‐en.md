@@ -44,27 +44,18 @@ pwd = MD5(spid + fixed string (00000000) + pwd(plaintext) + timestamp), please p
 > #### 1.1.4 Returned Fields:
 
 |Name|Type|Required|Description|
-
 |---|---|---|---|
-
 |spid|String|Yes|Sending Account|
-
 |status|String|Yes|Submission Status (Refer to Submission Status Error Code Table)|
-
 |desc|String|Yes|Status Description|
-
 |results|JSON|Yes|Returned Card List Collection|
 
 results
 
 |Name|Type|Required|Description|
-
 |---|---|---|---|---|
-
 |iccid|String|Yes|iccid Number|
-
 |ratePlan|String|Yes|Tariff Package|
-
 |status|String|Yes|Card Status|
 
 > #### 1.1.5 Returned Example:
@@ -128,71 +119,42 @@ POST Request JSON Format
 > #### 1.2.3 Request Parameters:
 
 |Name|Type|Required|Description|
-
-|---|---|---|---|---|
-
+|---|---|---|---|
 |spid|String|Yes|Sending Account|
-
 |pwd|String|Yes|Password|
-
 |timestamp|String|Yes|Timestamp|
-
 |iccids|String|Yes|Collection of ICCID numbers, maximum 50|
 
 > #### 1.2.4 Return Fields:
 
 |Name|Type|Required|Description|
-
 |---|---|---|---|
-
 |spid|String|Yes|Sending Account|
-
 |status|String|Yes|Submission Status (Refer to Submission Status Error Code Table)|
-
 |desc|String|Yes|Status Description|
-
 |results|JSON|Yes|Return Card Information Details|
 
 results
 
 |Name|Type|Required|Description|
-
-|---|---|---|---|---|
-
+|---|---|---|---|
 |iccid|String|Yes|ICCID Number|
-
 |imsi|String|Yes|International Mobile Subscriber Identity (for network authentication)|
-
 |msisdn|String|Yes|Mobile Number|
-
 |status|String|Yes|Card Status|
-
 |simProfileId|String|Yes|SIM Profile ID|
-
 |globalSimType|String|Yes|Global SIM Type: None (Non-global roaming, limited to local use)|
-
 |modemID|String|Yes|Modem ID|
-
 |deviceID|String|Yes|Device ID|
-
 |euiccid|String|Yes|eUICC Identifier: None (Non-eSIM)|
-
 |simNotes|String|Yes|Notes|
-
 |mec|String|Yes|MEC Edge Node|
-
 |fixedIPAddress|String|Yes|Fixed IP|
-
 |accountId|String|Yes|Account ID|
-
 |dateAdded|String|Yes|Entry Time|
-
 |dateActivated|String|Yes|Activation Time|
-
 |communicationPlan|String|Yes|Communication Plan|
-
 |ratePlan|String|Yes|Tariff Package|
-
 |extprams|JSON|No|Extended Parameters|
 
 > #### 1.2.5 Example Return:
@@ -223,16 +185,11 @@ results
 "globalSimType": "NONE",
 
 "simProfileId": "NSFISAT-1",
-
 "extprams": {}
-
 }
 ],
-
 "spid": "XXX",
-
 "desc": "Query successful",
-
 "status": "0"
 
 }
@@ -243,23 +200,14 @@ results
 > #### 1.3.1 Submission Status Error Code Reference Table
 
 |Error Status|Error Description|
-
 |---|---|
-
 |0/ACCEPTD|Request successful|
-
 |-1|Incorrect username or password|
-
 |-12|Illegal request IP|
-
 |-15|Incorrect encryption time range|
-
 |-16|Incorrect encryption password|
-
 |-98|Query quantity exceeds threshold|
-
 |-99|Query time range|
-
 |-100|Unknown error|
 
 ```
