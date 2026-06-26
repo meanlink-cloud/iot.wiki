@@ -118,17 +118,17 @@ results
 |status|	String|是	|状态|
 |simProfileId|	String|是	|SIM配置文件ID|
 |globalSimType|	String|是	|全球SIM类型：无（非全球漫游，限本地使用）|
-|modemID|	String|是	|返回卡列表合集|
-|deviceID|	String|是	|返回卡列表合集|
-|euiccid|	String|是	|返回卡列表合集|
-|simNotes|	String|是	|返回卡列表合集|
-|mec|	String|是	|返回卡列表合集|
-|fixedIPAddress|	String|是	|返回卡列表合集|
-|accountId|	String|是	|返回卡列表合集|
-|dateAdded|	String|是	|返回卡列表合集|
-|dateActivated|	String|是	|返回卡列表合集|
-|communicationPlan|	String|是	|返回卡列表合集|
-|ratePlan|	String|是	|返回卡列表合集|
+|modemID|	String|是	|调制解调器ID|
+|deviceID|	String|是	|设备ID|
+|euiccid|	String|是	|eUICC标识：无（非eSIM）|
+|simNotes|	String|是	|备注|
+|mec|	String|是	|MEC边缘节点|
+|fixedIPAddress|	String|是	|固定IP|
+|accountId|	String|是	|账户ID|
+|dateAdded|	String|是	|录入时间|
+|dateActivated|	String|是	|激活时间|
+|communicationPlan|	String|是	|通讯方案|
+|ratePlan|	String|是	|资费套餐|
 |extprams|JSON|否|扩展参数|
 
 > #### 1.2.5 返回示例：
