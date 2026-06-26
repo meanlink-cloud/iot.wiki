@@ -31,11 +31,9 @@ POST Request JSON Format
 | Name| Type| Required| Description|
 |---|---|---|---|
 |spid |String|Yes|Sending Account|
-
-| pwd |String| Yes | Password, see Special Note 1| |starttime| String |Yes| Start time, example 20260622|
-
+|pwd|String|Yes| Password, see Special Note 1| 
+|starttime| String |Yes| Start time, example 20260622|
 |endtime| String |Yes| End time, example 20260625, time span not exceeding 7 days|
-
 |timestamp |String |Yes| Timestamp|
 
 Special Note 1: Encryption rules for encrypted transmission:
