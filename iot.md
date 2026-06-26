@@ -1,8 +1,8 @@
-## RCS接口说明
+## IOT接口说明
 
-### 1.1 RCS模板发送
+### 1.1 IOT卡查询
 > #### 1.1.1 接口地址：
-          http://ip:port/rcs/sendtemp/v3
+          http://ip:port/iot/sim/getsimlists/v1
 > #### 1.1.2 请求示例：
 
 POST 请求   JSON格式
@@ -11,17 +11,11 @@ POST 请求   JSON格式
 {
     "spid":"XXX",
     "pwd":"XXX",
-    "phones":"0062862565898,0062862565866",
-    "tcode": 112333,
-    "tpram": {
-              "custom_param1": "xxxxxxx",
-              "custom_param2": "xxxxxxx"
-            },
-    "sid":"123",
-    "timestamp":"1658199144",
-    "senderid":"UNICO"
-    
+    "timestamp":"1658199144"，   
+    "starttime":"1658199144"，
+    "endtime":"1658199144"
 }
+
 ```
 
 
@@ -30,13 +24,10 @@ POST 请求   JSON格式
 | 名称  | 类型  | 必填  | 说明  |
 |---|---|---|---|
 | spid |String| 是  | 发送账号  |
-| pwd  |String| 是  | 密码，见特别说明1|
-| phones|String| 是|  接收号码,最大1000条,英文逗号分割 |		
-|tcode|	String	|是|	模板编码|
-|tpram|	String	|否|	模板参数|
+| pwd  |String| 是  | 密码，见特别说明1|		
+|starttime|	String	|是|	开始时间|
+|endtime|	String	|是|	结束时间|
 |timestamp	|String	|是|	时间戳|
-|sid	|String	|否	|自定义流水号（1-24位数字+字母）|
-|senderid|	String	|否	|指定senderid发送|
 
 特别说明1：
 密文传输加密规则：
@@ -49,7 +40,7 @@ pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp
 |status	|String	|是|提交状态（参考提交状态错误码对照表）|
 |desc	|String	|是|状态描述|
 |sid	|String	|否|自定义流水号|
-|results|	String|是	|返回流水号和号码对照集合|
+|results|	String|是	|返回卡列表合集|
 
 results
 
