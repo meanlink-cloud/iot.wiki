@@ -1,6 +1,6 @@
 ## IOT接口说明
 
-### 1.1 IOT卡查询
+### 1.1 卡查询
 > #### 1.1.1 接口地址：
           http://ip:port/iot/sim/getsimlists/v1
 > #### 1.1.2 请求示例：
@@ -105,7 +105,7 @@ POST 请求   JSON格式
 |spid	|String|是|	发送账号|
 |status	|String	|是|提交状态（参考提交状态错误码对照表）|
 |desc	|String	|是|状态描述|
-|results|	String|是	|返回卡列表合集|
+|results|JSON|是	|返回卡信息详情|
 
 
 results
@@ -116,22 +116,21 @@ results
 |imsi	|String	|是|提交状态（参考提交状态错误码对照表）|
 |msisdn	|String	|是|状态描述|
 |status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
-|status|	String|是	|返回卡列表合集|
+|simProfileId|	String|是	|返回卡列表合集|
+|globalSimType|	String|是	|返回卡列表合集|
+|modemID|	String|是	|返回卡列表合集|
+|deviceID|	String|是	|返回卡列表合集|
+|euiccid|	String|是	|返回卡列表合集|
+|simNotes|	String|是	|返回卡列表合集|
+|mec|	String|是	|返回卡列表合集|
+|fixedIPAddress|	String|是	|返回卡列表合集|
+|accountId|	String|是	|返回卡列表合集|
+|dateAdded|	String|是	|返回卡列表合集|
+|dateActivated|	String|是	|返回卡列表合集|
+|communicationPlan|	String|是	|返回卡列表合集|
+|ratePlan|	String|是	|返回卡列表合集|
 
-> #### 1.1.5 返回示例：
+> #### 1.2.5 返回示例：
 
 ```
 {
@@ -170,7 +169,7 @@ results
 
 |错误状态	|错误描述|
 |---|---|
-|0/ACCEPTD	|提交成功|
+|0/ACCEPTD	|请求成功|
 |-1	|账号或者密码错误|
 |-12	|非法请求IP|
 |-15	|时间范围错误|
