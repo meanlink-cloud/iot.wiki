@@ -12,8 +12,8 @@ POST 请求   JSON格式
     "spid":"XXX",
     "pwd":"XXX",
     "timestamp":"1658199144"，   
-    "starttime":"1658199144"，
-    "endtime":"1658199144"
+    "starttime":"20260622"，
+    "endtime":"20260625"
 }
 
 ```
@@ -115,7 +115,7 @@ results
 |iccid	|String|是|	iccid号|
 |imsi	|String	|是|国际移动用户识别码（用于网络鉴权）|
 |msisdn	|String	|是|手机号码|
-|status|	String|是	|状态|
+|status|	String|是	|卡状态|
 |simProfileId|	String|是	|SIM配置文件ID|
 |globalSimType|	String|是	|全球SIM类型：无（非全球漫游，限本地使用）|
 |modemID|	String|是	|调制解调器ID|
