@@ -1,10 +1,11 @@
+
 ## IoT Interface Description
 
 ### 1.1 Card Query
 
 > #### 1.1.1 Interface Address:
 
-http://ip:port/iot/sim/getsimlists/v1
+http://ip:port/iot/sim/getsimlists/v1 
 
 > #### 1.1.2 Request Example:
 
@@ -28,10 +29,10 @@ POST Request JSON Format
 
 > #### 1.1.3 Request parameters:
 
-| Name| Type| Required| Description|
+|Name|Type|Required|Description|
 |---|---|---|---|
 |spid |String|Yes|Sending Account|
-|pwd|String|Yes|Password, see Special Note 1| 
+|pwd|String|Yes|Password, see Special Note 1|
 |starttime|String|Yes|Start time, example 20260622|
 |endtime|String |Yes|End time, example 20260625, time span not exceeding 7 days|
 |timestamp|String|Yes|Timestamp|
@@ -42,29 +43,29 @@ pwd = MD5(spid + fixed string (00000000) + pwd(plaintext) + timestamp), please p
 
 > #### 1.1.4 Returned Fields:
 
-|Name| Type| Required|Description|
+|Name|Type|Required|Description|
 
 |---|---|---|---|
 
-|spid |String|Yes| Sending Account|
+|spid |String|Yes|Sending Account|
 
-|status |String |Yes| Submission Status (Refer to Submission Status Error Code Table)|
+|status |String |Yes|Submission Status (Refer to Submission Status Error Code Table)|
 
-|desc |String |Yes| Status Description|
+|desc |String |Yes|Status Description|
 
-|results| JSON|Yes | Returned Card List Collection|
+|results|JSON|Yes |Returned Card List Collection|
 
 results
 
-|Name| Type| Required|Description|
+|Name|Type|Required|Description|
 
 |---|---|---|---|---|
 
-|iccid| String|Yes|iccid Number|
+|iccid|String|Yes|iccid Number|
 
-|ratePlan| String|Yes | Tariff Package|
+|ratePlan|String|Yes |Tariff Package|
 
-|status| String|Yes | Card Status|
+|status|String|Yes |Card Status|
 
 > #### 1.1.5 Returned Example:
 
@@ -104,7 +105,7 @@ results
 
 > #### 1.2.1 Interface Address:
 
-http://ip:port/iot/sim/getdetails/v1
+http://ip:port/iot/sim/getdetails/v1 
 
 > #### 1.2.2 Request Example:
 
@@ -126,71 +127,71 @@ POST Request JSON Format
 
 > #### 1.2.3 Request Parameters:
 
-| Name | Type | Required | Description |
+|Name |Type |Required |Description |
 
 |---|---|---|---|---|
 
-|spid| String | Yes | Sending Account |
+|spid|String |Yes |Sending Account |
 
-|pwd| String | Yes | Password |
+|pwd|String |Yes |Password |
 
-|timestamp| String | Yes | Timestamp |
+|timestamp|String |Yes |Timestamp |
 
-|iccids | String | Yes | Collection of ICCID numbers, maximum 50 |
+|iccids |String |Yes |Collection of ICCID numbers, maximum 50 |
 
 > #### 1.2.4 Return Fields:
 
-| Name | Type | Required | Description |
+|Name |Type |Required |Description |
 
 |---|---|---|---|
 
-|spid |String|Yes| Sending Account |
+|spid |String|Yes|Sending Account |
 
-|status |String |Yes| Submission Status (Refer to Submission Status Error Code Table)|
+|status |String |Yes|Submission Status (Refer to Submission Status Error Code Table)|
 
-|desc |String |Yes| Status Description|
+|desc |String |Yes|Status Description|
 
-|results|JSON|Yes | Return Card Information Details|
+|results|JSON|Yes |Return Card Information Details|
 
 results
 
-|Name| Type| Required | Description |
+|Name|Type|Required |Description |
 
 |---|---|---|---|---|
 
-|iccid |String|Yes| ICCID Number|
+|iccid |String|Yes|ICCID Number|
 
-|imsi |String |Yes| International Mobile Subscriber Identity (for network authentication)|
+|imsi |String |Yes|International Mobile Subscriber Identity (for network authentication)|
 
-|msisdn |String |Yes| Mobile Number|
+|msisdn |String |Yes|Mobile Number|
 
-|status| String|Yes | Card Status|
+|status|String|Yes |Card Status|
 
-|simProfileId| String|Yes | SIM Profile ID|
+|simProfileId|String|Yes |SIM Profile ID|
 
-|globalSimType| String|Yes | Global SIM Type: None (Non-global roaming, limited to local use)|
+|globalSimType|String|Yes |Global SIM Type: None (Non-global roaming, limited to local use)|
 
-|modemID| String|Yes |Modem ID|
+|modemID|String|Yes |Modem ID|
 
-|deviceID| String|Yes |Device ID|
+|deviceID|String|Yes |Device ID|
 
-|euiccid| String|Yes |eUICC Identifier: None (Non-eSIM)|
+|euiccid|String|Yes |eUICC Identifier: None (Non-eSIM)|
 
-|simNotes| String|Yes |Notes|
+|simNotes|String|Yes |Notes|
 
-|mec| String|Yes |MEC Edge Node|
+|mec|String|Yes |MEC Edge Node|
 
-|fixedIPAddress| String|Yes |Fixed IP|
+|fixedIPAddress|String|Yes |Fixed IP|
 
-|accountId| String|Yes |Account ID|
+|accountId|String|Yes |Account ID|
 
-|dateAdded| String|Yes |Entry Time|
+|dateAdded|String|Yes |Entry Time|
 
-|dateActivated| String|Yes |Activation Time|
+|dateActivated|String|Yes |Activation Time|
 
-|communicationPlan| String|Yes |Communication Plan|
+|communicationPlan|String|Yes |Communication Plan|
 
-|ratePlan| String|Yes |Tariff Package|
+|ratePlan|String|Yes |Tariff Package|
 
 |extprams|JSON|No |Extended Parameters|
 
@@ -253,12 +254,12 @@ results
 
 |-15 |Incorrect encryption time range|
 
-|-16 | Incorrect encryption password|
+|-16 |Incorrect encryption password|
 
-|-98 | Query quantity exceeds threshold|
+|-98 |Query quantity exceeds threshold|
 
-|-99 | Query time range|
+|-99 |Query time range|
 
-|-100 | Unknown error|
+|-100 |Unknown error|
 
 ```
