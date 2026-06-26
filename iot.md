@@ -98,7 +98,38 @@ POST 请求   JSON格式
 |timestamp|	String|	是	|时间戳|
 |iccids	|String|是|	iccid号集合，最多50个|
 
+> #### 1.2.4 返回字段：
 
+|名称|	类型|	必填|说明|
+|---|---|---|---|
+|spid	|String|是|	发送账号|
+|status	|String	|是|提交状态（参考提交状态错误码对照表）|
+|desc	|String	|是|状态描述|
+|results|	String|是	|返回卡列表合集|
+
+
+results
+
+|名称|	类型|	必填|说明|
+|---|---|---|---|
+|iccid	|String|是|	发送账号|
+|imsi	|String	|是|提交状态（参考提交状态错误码对照表）|
+|msisdn	|String	|是|状态描述|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
+|status|	String|是	|返回卡列表合集|
 
 > #### 1.1.5 返回示例：
 
