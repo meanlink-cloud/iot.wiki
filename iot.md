@@ -94,62 +94,33 @@ POST 请求   JSON格式
 | 名称  | 类型  | 必填  | 说明  |
 |---|---|---|---|
 |spid|	String	|是|	发送账号|
-|total|	String|	是	|总条数|
-|rpts	|JSON|是|	状态明细|
-
-rpts
-|名称	|类型	|必填  |说明|
-|---|---|---|---|
-|msgid	|String|	是	|返回流水号|
-|phone	|String|	是	|手机号码|
-|sid	|String|	否	|自定义流水号|
-|evtime |String|	是	|时间（errcode为action则是点击时间，read是阅读时间，否则为回执时间）|
-|errcode|	String|	是	|回执错误码（参考1.4.2回执报告错误码对照表）|
+|pwd|	String|	是	|密码|
+|timestamp|	String|	是	|时间戳|
+|iccids	|String|是|	iccid号集合，最多50个|
 
 
-### 1.3 上行推送
 
-> #### 1.3.1 接口地址：
-http://ip:port/rcs/morecevie（请接收方提供）
-> #### 1.3.2 请求示例：
-POST 请求   JSON格式
+> #### 1.1.5 返回示例：
 
 ```
 {
-	"spid": "XXX",
-	"total": "2",
-	"mos": [{
-		"senderid": "85033",
-		"message": "OK",
-		"phone": "0062862565898",
-        "msgid":"432123432523412"
-		}, {
-		"senderid": "850331",
-		"message": "THANK YOU",
-		"phone": "0062862565899",
-        "msgid":"432123432523412"
-		}]
-}
-
+    "results": [
+        {
+            "iccid": "89620100001971548892",
+            "status": "TEST_READY",
+            "ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225"
+            },
+        {
+            "iccid": "89620100001971548891",
+            "status": "TEST_READY",
+            "ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225"
+            }
+    ],
+    "spid": "XXX",
+    "desc": "查询成功",
+    "status": "0"
+}   
 ```
-
-
-
-> #### 1.3.3 请求参数：
-
-| 名称  | 类型  | 必填  | 说明  |
-|---|---|---|---|
-|spid|	String	|是|	发送账号|
-|total|	String|	是	|总条数|
-|mos	|JSON|是|	上行明细|
-
-mos
-|名称	|类型	|必填  |说明|
-|---|---|---|---|
-|msgid	|String|	否	|返回流水号|
-|phone	|String|	是	|手机号码|
-|senderid	|String|	是	|senderid|
-|message|	String|	是	|上行内容|
 
 ### 1.4 错误码表
 
