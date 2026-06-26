@@ -30,8 +30,7 @@ POST Request JSON Format
 
 | Name| Type| Required| Description|
 |---|---|---|---|
-
-| spid |String| Yes | Sending Account |
+|spid |String|Yes|Sending Account|
 
 | pwd |String| Yes | Password, see Special Note 1| |starttime| String |Yes| Start time, example 20260622|
 
