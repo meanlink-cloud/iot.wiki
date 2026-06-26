@@ -39,7 +39,7 @@ pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp
 |spid	|String|是|	发送账号|
 |status	|String	|是|提交状态（参考提交状态错误码对照表）|
 |desc	|String	|是|状态描述|
-|results|	String|是	|返回卡列表合集|
+|results|	JSON|是	|返回卡列表合集|
 
 results
 
@@ -129,6 +129,7 @@ results
 |dateActivated|	String|是	|返回卡列表合集|
 |communicationPlan|	String|是	|返回卡列表合集|
 |ratePlan|	String|是	|返回卡列表合集|
+|extprams|JSON|否|扩展参数|
 
 > #### 1.2.5 返回示例：
 
@@ -153,7 +154,8 @@ results
             "deviceID": "POC ANS_210426",
             "modemID": null,
             "globalSimType": "NONE",
-            "simProfileId": "NSFISAT-1"
+            "simProfileId": "NSFISAT-1",
+            "extprams": {}
         }
     ],
     "spid": "XXX",
