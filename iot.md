@@ -106,55 +106,44 @@ POST 请求   JSON格式
 {
     "results": [
         {
-            "iccid": "89620100001971548892",
+            "iccid": "89620100001971548850",
+            "imsi": "510013190926983",
+            "msisdn": "6281431674575",
+            "imei": "",
             "status": "TEST_READY",
-            "ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225"
-            },
-        {
-            "iccid": "89620100001971548891",
-            "status": "TEST_READY",
-            "ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225"
-            }
+            "ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225",
+            "communicationPlan": "Cisco QA Indosat CP",
+            "dateActivated": null,
+            "dateAdded": "2026-04-21 05:37:32.024+0000",
+            "accountId": "101040113",
+            "fixedIPAddress": null,
+            "mec": null,
+            "simNotes": null,
+            "euiccid": null,
+            "deviceID": "POC ANS_210426",
+            "modemID": null,
+            "globalSimType": "NONE",
+            "simProfileId": "NSFISAT-1"
+        }
     ],
     "spid": "XXX",
     "desc": "查询成功",
     "status": "0"
-}   
+}
+
 ```
 
-### 1.4 错误码表
+### 1.3 错误码表
 
-> #### 1.4.1 提交状态错误码对照表
+> #### 1.3.1 提交状态错误码对照表
 
 |错误状态	|错误描述|
 |---|---|
 |0/ACCEPTD	|提交成功|
 |-1	|账号或者密码错误|
-|-2	|存在非法号码|
-|-3	|扣费失败|
-|-4	|号码为空|
-|-5	|内容为空|
-|-6	|未报备签名|
-|-7	|通道分配错误|
-|-8	|余额不足|
-|-9	|号码重复|
-|-10	|号码为空|
-|-11	|发送次数受限|
 |-12	|非法请求IP|
-|-13	|命令错误|
-|-14	|自定义流水错误（1-24位数字+字母）|
 |-15	|时间范围错误|
 |-16|	加密密码错误|
 |-100|	未知错误|
-
-> #### 1.4.2 回执报告错误码对照表
-
-|错误状态|错误描述|
-|---|---|
-|DELIVRD	|送到手机|
-|UNDELIV	|无法投递|
-|UNKNOWN	|发送失败|
-|ACTION         |点击|
-|READ           |已读|
 
 ```
