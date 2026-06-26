@@ -39,15 +39,15 @@ pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp
 |spid	|String|是|	发送账号|
 |status	|String	|是|提交状态（参考提交状态错误码对照表）|
 |desc	|String	|是|状态描述|
-|sid	|String	|否|自定义流水号|
 |results|	String|是	|返回卡列表合集|
 
 results
 
 |名称|	类型| 必填|	说明|
 |---|---|---|---|
-|phone|	String|	是|手机号码|
-|msgid|	String|是	|流水号|
+|iccid|	String|	是|iccid号|
+|ratePlan|	String|是	|资费套餐|
+|status|	String|是	|卡状态|
 
 > #### 1.1.5 返回示例：
 
@@ -55,48 +55,35 @@ results
 {
     "results": [
         {
-            "msgid": "5180132024926408402",
-            "phone": "0062862565898"
-        },
+            "iccid": "89620100001971548892",
+            "status": "TEST_READY",
+            "ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225"
+            },
         {
-            "msgid": "5180132024926408403",
-            "phone": "0062862565866"
-        }
+            "iccid": "89620100001971548891",
+            "status": "TEST_READY",
+            "ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225"
+            }
     ],
-    "sid": "123",
     "spid": "XXX",
-    "desc": "发送成功",
- "status": "0"
-}
-   
+    "desc": "查询成功",
+    "status": "0"
+}   
 ```
 
-### 1.2 回执推送
+### 1.2 卡详情查询
 
 > #### 1.2.1 接口地址：
-http://ip:port/rcs/rptrecevie（请接收方提供）
+http://ip:port/iot/sim/getdetails/v1
 > #### 1.2.2 请求示例：
 POST 请求   JSON格式
 
 ```
 {
-    "spid": "XXX",
-	"total": "2",
-	"rpts": [{
-        "channelname": "SMS",
-        "evtime": "2026-05-11 23:29:29",
-		"errcode": "DELIVRD",
-		"msgid": "XXX",
-		"phone": "0062862565898",
-        "sid": "123"
-		}, {
-        "channelname": "RCS",
-        "evtime": "2026-05-11 23:29:29",
-		"errcode": "DELIVRD",
-		"msgid": "XXX",
-		"phone": "0062862565899",
-        "sid": "123"
-		}]
+    "spid":"XXX",
+    "pwd":"XXX",
+    "timestamp":"1658199144" ,
+    "iccids":"iccid1,iccid2,iccid3"  
 }
 ```
 
