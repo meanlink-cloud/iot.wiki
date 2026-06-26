@@ -112,12 +112,12 @@ results
 
 |名称|	类型|	必填|说明|
 |---|---|---|---|
-|iccid	|String|是|	发送账号|
-|imsi	|String	|是|提交状态（参考提交状态错误码对照表）|
-|msisdn	|String	|是|状态描述|
-|status|	String|是	|返回卡列表合集|
-|simProfileId|	String|是	|返回卡列表合集|
-|globalSimType|	String|是	|返回卡列表合集|
+|iccid	|String|是|	iccid号|
+|imsi	|String	|是|国际移动用户识别码（用于网络鉴权）|
+|msisdn	|String	|是|手机号码|
+|status|	String|是	|状态|
+|simProfileId|	String|是	|SIM配置文件ID|
+|globalSimType|	String|是	|全球SIM类型：无（非全球漫游，限本地使用）|
 |modemID|	String|是	|返回卡列表合集|
 |deviceID|	String|是	|返回卡列表合集|
 |euiccid|	String|是	|返回卡列表合集|
