@@ -30,7 +30,7 @@ POST Request JSON Format
 
 | Name | Type | Required | Description |
 
-|---|---|---|---|---|
+|---|---|---|---|
 
 | spid |String| Yes | Sending Account |
 
