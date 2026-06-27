@@ -341,6 +341,6 @@ results
 |-15|Incorrect Encryption Time Range|
 |-16|Incorrect Encryption Password|
 |-98|Query Count Exceeds Threshold|
-|-99|Query Time Range|
+|-99|Incorrect Query Time Range|
 |-100|Unknown Error|
 ```
