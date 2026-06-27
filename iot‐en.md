@@ -168,18 +168,179 @@ results
 }
 ```
 
-### 1.3 Error Code Table
 
-> #### 1.3.1 Submission Status Error Code Reference Table
+### 1.3 Card Data Usage Inquiry
 
-|Error Status|Error Description|
+> #### 1.3.1 Interface Address:
+
+http://ip:port/iot/sim/ctdusages/v1 
+
+> #### 1.3.2 Request Example:
+
+POST Request JSON Format
+
+```
+{
+"spid":"XXX",
+"pwd":"XXX",
+"timestamp":"1658199144",
+"iccid":"iccid1,iccid2,iccid3"
+}
+
+```
+
+> #### 1.3.3 Request Parameters:
+
+|Name|Type|Required|Description|
+|---|---|---|---|---|
+|spid|String|Yes|Sending Account|
+|pwd|String|Yes|Password|
+|timestamp|String|Yes|Timestamp|
+|iccids|String|Yes|ICCID number set, maximum 50|
+> #### 1.3.4 Return Fields:
+|Name|Type|Required|Description|
+|---|---|---|---|
+|spid|String|Yes|Sending Account|
+|status|String|Yes|Submission Status (Refer to Submission Status Error Code Table)|
+|desc|String|Yes|Status Description|
+|results|JSON|Yes|Returns Card Traffic Information Details|
+
+results
+
+|Name|Type|Required|Description|
+|---|---|---|---|
+|iccid|String|Yes|Unique Identifier for SIM Card|
+|imsi|String|Yes|International Mobile Subscriber Identity (IMSI) (used for network authentication)|
+|msisdn|String|Yes|Mobile Number|
+|imei|String|Yes|IMEI (Empty, indicates the terminal has not yet reported or bound)|
+|status|String|Yes|Status|
+|ratePlan|String|Yes|Tariff Plan|
+|communicationPlan|String|Yes|Communication Scheme|
+|ctdDataUsage|long|Yes|Remaining Data|
+|ctdSMSUsage|long|Yes|Remaining SMS|
+|ctdVoiceUsage|long|Yes|Remaining Voice|
+|ctdSessionCount|long|Yes|Number of Connections|
+|overageLimitReached|boolean|Yes|Data usage limit reached|
+|overageLimitOverride|String|Yes|Override overage limit|
+|extprams|JSON|No|Extended Parameters|
+
+> #### 1.3.5 Return example:
+
+```
+{ 
+"results": [{ 
+"iccid": "89620100001971548827", 
+"imsi": "510013190926980", 
+"msisdn": "6281431674572", 
+"imei": "8659750803643627", 
+"status": "ACTIVATED", 
+"ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225", 
+"communicationPlan": "Cisco QA Indosat CP", 
+"ctdDataUsage": 59472896, 
+"ctdSMSUsage": 0, 
+"ctdVoiceUsage": 0, 
+"ctdSessionCount": 2, "overageLimitReached": false, 
+"overageLimitOverride": "DEFAULT", 
+"extprams":{} 
+}, 
+{ 
+"iccid": "89620100001971548827", 
+"imsi": "510013190926980", 
+"msisdn": "6281431674572", 
+"imei": "8659750803643627", 
+"status": "ACTIVATED", 
+"ratePlan": "Prepaid 3GB 30d POC/TRIAL Rp0 260225", 
+"communicationPlan": "Cisco QA Indosat CP", 
+"ctdDataUsage": 59472896, 
+"ctdSMSUsage": 0, 
+"ctdVoiceUsage": 0, "ctdSessionCount": 2,
+"overageLimitReached": false,
+"overageLimitOverride": "DEFAULT",
+"extprams":{}
+}
+],
+"spid": "XXX",
+"desc": "Query successful",
+"status": "0"
+}
+```
+
+### 1.4 Card Activation/Suspension
+
+> #### 1.4.1 Interface Address:
+http://ip:port/iot/sim/updstatus/v1 
+> #### 1.4.2 Request Example:
+
+POST Request JSON Format
+
+```
+{
+"spid":"XXX",
+"pwd":"XXX",
+"timestamp":"1658199144" ,
+"status":"ACTIVATED",
+"iccids":"iccid1,iccid2,iccid3"
+}
+```
+
+> #### 1.4.3 Request Parameters:
+
+|Name|Type|Required|Description|
+|---|---|---|---|
+|spid|String|Yes|Sending Account|
+|pwd|String|Yes|Password|
+|timestamp|String|Yes|Timestamp|
+|status|String|Yes|"ACTIVATED" or "DEACTIVATED"|
+|iccids|String|Yes|Collection of ICCID numbers, maximum 50|
+
+> #### 1.4.4 Return Fields:
+
+|Name|Type|Required|Description|
+|---|---|---|---|
+|spid|String|Yes|Sending Account|
+|status|String|Yes|Submission Status (Refer to Submission Status Error Code Table)|
+|desc|String|Yes|Status Description|
+|results|JSON|Yes|Return Card Information Details|
+
+results
+
+|Name|Type|Required|Description|
+|---|---|---|---|
+|iccid|String|Yes|ICCID Number|
+|status|String|Yes|Card Status|
+
+> #### 1.4.5 Example Return:
+
+```
+
+{
+"results": [
+{
+"iccid": "89620100001971548850",
+"status": "ACTIVATED"
+},
+{
+"iccid": "89620100001971548850",
+"status": "ACTIVATED"
+}
+],
+"spid": "XXX",
+"desc": "Request Successful",
+"status": "0"
+}
+```
+### 1.5 Error Code Table
+
+> #### 1.5.1 Submission Status Code Reference Table
+
+|Status Code|Status Description|
 |---|---|
-|0/ACCEPTD|Request successful|
-|-1|Incorrect username or password|
-|-12|Illegal request IP|
-|-15|Incorrect encryption time range|
-|-16|Incorrect encryption password|
-|-98|Query quantity exceeds threshold|
-|-99|Query time range|
-|-100|Unknown error|
+|0/ACCEPTD|Request Successful|
+|-1|Incorrect Account or Password|
+|-12|Invalid Request IP|
+|-15|Incorrect Encryption Time Range|
+|-16|Incorrect Encryption Password|
+|-98|Query Count Exceeds Threshold|
+|-99|Query Time Range|
+|-100|Unknown Error|
 ```
