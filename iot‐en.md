@@ -192,7 +192,7 @@ POST Request JSON Format
 > #### 1.3.3 Request Parameters:
 
 |Name|Type|Required|Description|
-|---|---|---|---|---|
+|---|---|---|---|
 |spid|String|Yes|Sending Account|
 |pwd|String|Yes|Password|
 |timestamp|String|Yes|Timestamp|
