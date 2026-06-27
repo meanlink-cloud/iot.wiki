@@ -266,7 +266,6 @@ results
 ```
 
 ### 1.4 Card Activation/Suspension
-
 > #### 1.4.1 Interface Address:
 http://ip:port/iot/sim/updstatus/v1 
 > #### 1.4.2 Request Example:
@@ -328,6 +327,7 @@ results
 "desc": "Request Successful",
 "status": "0"
 }
+
 ```
 ### 1.5 Error Code Table
 
