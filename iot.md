@@ -1,6 +1,6 @@
 ## IOT接口说明
 
-### 1.1 卡查询
+### 1.1 卡列表查询
 > #### 1.1.1 接口地址：
           http://ip:port/iot/sim/getsimlists/v1
 > #### 1.1.2 请求示例：
@@ -260,7 +260,7 @@ results
 		}
 	],
 	"spid": "XXX",
-	"desc": "请求成功",
+	"desc": "查询成功",
 	"status": "0"
 }
 ```
